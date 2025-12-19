@@ -87,9 +87,12 @@ class _LoginScreenState extends State<LoginScreen> {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF4A0404), Color(0xFF7A1E1E), Color(0xFFF5DEB3)],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF4A0404), // dark red top
+              Color(0xFF7A1E1E), // softer red bottom
+            ],
           ),
         ),
         child: SafeArea(
@@ -187,20 +190,25 @@ class _LoginScreenState extends State<LoginScreen> {
                                     fillColor: Colors.white.withOpacity(0.05),
                                     labelText: 'Email or Username',
                                     labelStyle: TextStyle(
-                                        color: Colors.white.withOpacity(0.9)),
-                                    prefixIcon: Icon(Icons.person_outline,
-                                        color: Colors.amber.shade200),
+                                      color: Colors.white.withOpacity(0.9),
+                                    ),
+                                    prefixIcon: Icon(
+                                      Icons.person_outline,
+                                      color: Colors.amber.shade200,
+                                    ),
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
                                       borderSide: BorderSide(
-                                          color: Colors.amber.shade200,
-                                          width: 0.8),
+                                        color: Colors.amber.shade200,
+                                        width: 0.8,
+                                      ),
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
                                       borderSide: BorderSide(
-                                          color: Colors.amber.shade400,
-                                          width: 1.5),
+                                        color: Colors.amber.shade400,
+                                        width: 1.5,
+                                      ),
                                     ),
                                   ),
                                   validator: (v) =>
@@ -219,9 +227,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                     fillColor: Colors.white.withOpacity(0.05),
                                     labelText: 'Password',
                                     labelStyle: TextStyle(
-                                        color: Colors.white.withOpacity(0.9)),
-                                    prefixIcon: Icon(Icons.lock_outline,
-                                        color: Colors.amber.shade200),
+                                      color: Colors.white.withOpacity(0.9),
+                                    ),
+                                    prefixIcon: Icon(
+                                      Icons.lock_outline,
+                                      color: Colors.amber.shade200,
+                                    ),
                                     suffixIcon: IconButton(
                                       icon: Icon(
                                         _obscurePassword
@@ -229,20 +240,24 @@ class _LoginScreenState extends State<LoginScreen> {
                                             : Icons.visibility,
                                         color: Colors.amber.shade200,
                                       ),
-                                      onPressed: () => setState(() =>
-                                          _obscurePassword = !_obscurePassword),
+                                      onPressed: () => setState(
+                                        () => _obscurePassword =
+                                            !_obscurePassword,
+                                      ),
                                     ),
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
                                       borderSide: BorderSide(
-                                          color: Colors.amber.shade200,
-                                          width: 0.8),
+                                        color: Colors.amber.shade200,
+                                        width: 0.8,
+                                      ),
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
                                       borderSide: BorderSide(
-                                          color: Colors.amber.shade400,
-                                          width: 1.5),
+                                        color: Colors.amber.shade400,
+                                        width: 1.5,
+                                      ),
                                     ),
                                   ),
                                   obscureText: _obscurePassword,
@@ -265,7 +280,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                         ),
                                         child: const Center(
                                           child: CircularProgressIndicator(
-                                              color: Colors.white),
+                                            color: Colors.white,
+                                          ),
                                         ),
                                       )
                                     : SizedBox(
@@ -276,8 +292,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                           style: ElevatedButton.styleFrom(
                                             backgroundColor: Colors.transparent,
                                             shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(14)),
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                            ),
                                             padding: EdgeInsets.zero,
                                           ),
                                           child: Ink(
@@ -285,7 +302,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                               gradient: LinearGradient(
                                                 colors: [
                                                   Colors.amber.shade600,
-                                                  Colors.deepOrange.shade700
+                                                  Colors.deepOrange.shade700,
                                                 ],
                                               ),
                                               borderRadius:
@@ -317,7 +334,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              "New to Aranpani? ",
+                              "New to ShivPunarva? ",
                               style: GoogleFonts.poppins(
                                 color: Colors.white.withOpacity(0.9),
                                 fontSize: 15,
@@ -327,7 +344,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               onPressed: () => Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (_) => const SignupScreen()),
+                                  builder: (_) => const SignupScreen(),
+                                ),
                               ),
                               child: Text(
                                 'Create Account',

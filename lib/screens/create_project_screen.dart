@@ -32,9 +32,12 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
   final TextEditingController _mapLocationController = TextEditingController();
   final TextEditingController _contactNameController = TextEditingController();
   final TextEditingController _contactPhoneController = TextEditingController();
-  final TextEditingController _estimatedAmountController = TextEditingController();
-  final TextEditingController _customDimensionController = TextEditingController();
-  final TextEditingController _featureAmountController = TextEditingController();
+  final TextEditingController _estimatedAmountController =
+      TextEditingController();
+  final TextEditingController _customDimensionController =
+      TextEditingController();
+  final TextEditingController _featureAmountController =
+      TextEditingController();
 
   DateTime? _selectedDate;
 
@@ -97,9 +100,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
     final minutesFull = (absValue - degrees) * 60;
     final minutes = minutesFull.floor();
     final seconds = (minutesFull - minutes) * 60;
-    final direction = isLat
-        ? (value >= 0 ? 'N' : 'S')
-        : (value >= 0 ? 'E' : 'W');
+    final direction =
+        isLat ? (value >= 0 ? 'N' : 'S') : (value >= 0 ? 'E' : 'W');
     return '${degrees}°'
         '${minutes.toString().padLeft(2, '0')}\''
         '${seconds.toStringAsFixed(1).padLeft(4, '0')}\"'
@@ -151,8 +153,10 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
       await Future.delayed(const Duration(milliseconds: 500));
     }
 
-    double avgLat = samples.map((e) => e.latitude).reduce((a, b) => a + b) / samples.length;
-    double avgLng = samples.map((e) => e.longitude).reduce((a, b) => a + b) / samples.length;
+    double avgLat =
+        samples.map((e) => e.latitude).reduce((a, b) => a + b) / samples.length;
+    double avgLng =
+        samples.map((e) => e.longitude).reduce((a, b) => a + b) / samples.length;
 
     String latDMS = _toDMS(avgLat, true);
     String lngDMS = _toDMS(avgLng, false);
@@ -172,7 +176,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
       quality: 60,
       minWidth: 800,
       minHeight: 800,
-    ); // [web:186][web:212]
+    ); // [web:2]
 
     if (compressed == null) return null;
     return Uint8List.fromList(compressed);
@@ -188,7 +192,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
       final file = File(path);
       final fileName = path.split('/').last;
       final ref = storage.ref().child('projects/$projectId/$fileName');
-      final task = await ref.putFile(file); // [web:21]
+      final task = await ref.putFile(file); // [web:25]
       final url = await task.ref.getDownloadURL();
       urls.add(url);
     }
@@ -215,10 +219,10 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
       final String projectId = uuid.v4();
 
       // 1) Upload images to Storage (URLs)
-      final imageUrls = await _uploadImages(projectId); // [web:21]
+      final imageUrls = await _uploadImages(projectId); // [web:25]
 
       // 2) Compress first image and get bytes for Firestore
-      final Uint8List? imageBytes = await _getCompressedImageBytes(); // [web:204]
+      final Uint8List? imageBytes = await _getCompressedImageBytes(); // [web:2]
 
       // 3) Save document with URLs and optional bytes
       final data = <String, dynamic>{
@@ -244,7 +248,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
       };
 
       if (imageBytes != null) {
-        data['imageBytes'] = imageBytes; // Firestore Blob field [web:2]
+        data['imageBytes'] = imageBytes;
       }
 
       await FirebaseFirestore.instance
@@ -286,9 +290,13 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        // UPDATED: same red background as other screens
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF4A0404), Color(0xFFD4AF37), Color(0xFFF5DEB3)],
+            colors: [
+              Color(0xFF4A0404),
+              Color(0xFF7A1E1E),
+            ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -389,7 +397,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
           const SizedBox(height: 16),
           _textField(_placeController, 'Place', Icons.location_on_outlined),
           const SizedBox(height: 16),
-          _textField(_nearbyTownController, 'Nearby Town', Icons.location_city),
+          _textField(
+              _nearbyTownController, 'Nearby Town', Icons.location_city),
           const SizedBox(height: 16),
           _textField(_talukController, 'Taluk', Icons.map_outlined),
           const SizedBox(height: 16),
@@ -406,8 +415,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                     hintText: 'Tap GPS icon to auto-detect location',
                     hintStyle: const TextStyle(color: Colors.white54),
                     labelStyle: const TextStyle(color: Colors.white70),
-                    prefixIcon:
-                        const Icon(Icons.pin_drop, color: Color(0xFFD4AF37)),
+                    prefixIcon: const Icon(Icons.pin_drop,
+                        color: Color(0xFFD4AF37)),
                     filled: true,
                     fillColor: Colors.white.withOpacity(0.05),
                     enabledBorder: OutlineInputBorder(
@@ -515,8 +524,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
             _textField(_customDimensionController,
                 'Custom Dimension (e.g. 2.5 ft)', Icons.straighten),
             const SizedBox(height: 16),
-            _textField(_featureAmountController,
-                'Amount Needed (₹)', Icons.currency_rupee,
+            _textField(_featureAmountController, 'Amount Needed (₹)',
+                Icons.currency_rupee,
                 keyboard: TextInputType.number),
           ],
         ],
@@ -614,8 +623,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
     );
   }
 
-  Widget _buildDimensionOption(
-      String title, String subtitle, String value) {
+  Widget _buildDimensionOption(String title, String subtitle, String value) {
     final isSelected = _dimension == value;
 
     return InkWell(
@@ -694,7 +702,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
           const SizedBox(height: 16),
           _textField(_contactNameController, 'Contact Name', Icons.person),
           const SizedBox(height: 16),
-          _textField(_contactPhoneController, 'Phone Number', Icons.phone),
+          _textField(
+              _contactPhoneController, 'Phone Number', Icons.phone),
           const SizedBox(height: 16),
           ImagePickerWidget(
             maxImages: 5,
@@ -761,15 +770,14 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                     },
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFD4AF37),
-                padding:
-                    const EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 16),
               ),
               child: _isLoading
                   ? const CircularProgressIndicator(color: Colors.white)
                   : Text(
                       _currentPage < 2 ? 'Next' : 'Submit Plan',
-                      style:
-                          GoogleFonts.poppins(fontWeight: FontWeight.w600),
+                      style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w600),
                     ),
             ),
           ),

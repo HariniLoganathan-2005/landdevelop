@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:firebase_storage/firebase_storage.dart'; // kept as requested
+import 'package:firebase_storage/firebase_storage.dart';
 import 'dart:io';
 
 class ProjectOverviewScreen extends StatefulWidget {
@@ -49,9 +49,7 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
     super.dispose();
   }
 
-  // ======================================================================
-  // UPLOAD BILL DIALOG (OFFLINE)
-  // ======================================================================
+  // ===================== UPLOAD BILL DIALOG =====================
   Future<void> _showUploadBillDialog() async {
     final TextEditingController titleCtrl = TextEditingController();
     final TextEditingController amountCtrl = TextEditingController();
@@ -83,12 +81,13 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                       controller: titleCtrl,
                       decoration: InputDecoration(
                         labelText: 'Bill Name',
-                        labelStyle: GoogleFonts.poppins(color: Colors.brown),
+                        labelStyle:
+                            GoogleFonts.poppins(color: Colors.brown),
                         filled: true,
                         fillColor: const Color(0xFFFFF2D5),
                         enabledBorder: OutlineInputBorder(
-                          borderSide:
-                              const BorderSide(color: Color(0xFFB6862C)),
+                          borderSide: const BorderSide(
+                              color: Color(0xFFB6862C)),
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
@@ -99,12 +98,13 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         labelText: 'Amount',
-                        labelStyle: GoogleFonts.poppins(color: Colors.brown),
+                        labelStyle:
+                            GoogleFonts.poppins(color: Colors.brown),
                         filled: true,
                         fillColor: const Color(0xFFFFF2D5),
                         enabledBorder: OutlineInputBorder(
-                          borderSide:
-                              const BorderSide(color: Color(0xFFB6862C)),
+                          borderSide: const BorderSide(
+                              color: Color(0xFFB6862C)),
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
@@ -124,18 +124,21 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                       },
                       child: Text(
                         'Select Images',
-                        style: GoogleFonts.poppins(color: Colors.white),
+                        style:
+                            GoogleFonts.poppins(color: Colors.white),
                       ),
                     ),
                     const SizedBox(height: 10),
                     selectedImages.isEmpty
                         ? Text('No images selected',
-                            style: GoogleFonts.poppins(color: Colors.grey))
+                            style:
+                                GoogleFonts.poppins(color: Colors.grey))
                         : Wrap(
                             spacing: 8,
                             children: selectedImages
                                 .map((img) => ClipRRect(
-                                      borderRadius: BorderRadius.circular(8),
+                                      borderRadius:
+                                          BorderRadius.circular(8),
                                       child: Image.file(
                                         File(img.path),
                                         width: 60,
@@ -184,9 +187,7 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
     );
   }
 
-  // ======================================================================
-  // EDIT BILL
-  // ======================================================================
+  // ===================== EDIT BILL =====================
   Future<void> _editBill(int index) async {
     final bill = _localBills[index];
 
@@ -225,8 +226,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                         filled: true,
                         fillColor: const Color(0xFFFFF2D5),
                         enabledBorder: OutlineInputBorder(
-                          borderSide:
-                              const BorderSide(color: Color(0xFFB6862C)),
+                          borderSide: const BorderSide(
+                              color: Color(0xFFB6862C)),
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
@@ -240,8 +241,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                         filled: true,
                         fillColor: const Color(0xFFFFF2D5),
                         enabledBorder: OutlineInputBorder(
-                          borderSide:
-                              const BorderSide(color: Color(0xFFB6862C)),
+                          borderSide: const BorderSide(
+                              color: Color(0xFFB6862C)),
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
@@ -260,17 +261,20 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                         }
                       },
                       child: Text('Change Images',
-                          style: GoogleFonts.poppins(color: Colors.white)),
+                          style: GoogleFonts.poppins(
+                              color: Colors.white)),
                     ),
                     const SizedBox(height: 10),
                     selectedImages.isEmpty
                         ? Text('No images selected',
-                            style: GoogleFonts.poppins(color: Colors.grey))
+                            style:
+                                GoogleFonts.poppins(color: Colors.grey))
                         : Wrap(
                             spacing: 8,
                             children: selectedImages
                                 .map((img) => ClipRRect(
-                                      borderRadius: BorderRadius.circular(8),
+                                      borderRadius:
+                                          BorderRadius.circular(8),
                                       child: Image.file(
                                         File(img.path),
                                         width: 60,
@@ -307,8 +311,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
 
                 Navigator.pop(context);
               },
-              child:
-                  Text("Save", style: GoogleFonts.poppins(color: Colors.white)),
+              child: Text("Save",
+                  style: GoogleFonts.poppins(color: Colors.white)),
             ),
           ],
         );
@@ -316,9 +320,7 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
     );
   }
 
-  // ======================================================================
-  // BILLS TAB
-  // ======================================================================
+  // ===================== BILLS TAB =====================
   Widget _billsTab() {
     return Column(
       children: [
@@ -332,7 +334,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
               icon: const Icon(Icons.upload, color: Colors.white),
               label: Text(
                 "Upload Bill",
-                style: GoogleFonts.poppins(fontSize: 16, color: Colors.white),
+                style: GoogleFonts.poppins(
+                    fontSize: 16, color: Colors.white),
               ),
               onPressed: _showUploadBillDialog,
               style: ElevatedButton.styleFrom(
@@ -363,11 +366,13 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                         side: const BorderSide(
                             color: Color(0xFFB6862C), width: 1),
                       ),
-                      margin: const EdgeInsets.symmetric(vertical: 10),
+                      margin:
+                          const EdgeInsets.symmetric(vertical: 10),
                       child: ListTile(
                         contentPadding: const EdgeInsets.all(14),
                         title: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisAlignment:
+                              MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
                               bill['title'],
@@ -390,7 +395,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                               },
                               itemBuilder: (_) => const [
                                 PopupMenuItem(
-                                    value: 'edit', child: Text("Edit Bill")),
+                                    value: 'edit',
+                                    child: Text("Edit Bill")),
                                 PopupMenuItem(
                                     value: 'delete',
                                     child: Text("Delete Bill")),
@@ -399,16 +405,19 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                           ],
                         ),
                         subtitle: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment:
+                              CrossAxisAlignment.start,
                           children: [
                             Text(
                               "₹${bill['amount']}",
-                              style: GoogleFonts.poppins(color: Colors.brown),
+                              style: GoogleFonts.poppins(
+                                  color: Colors.brown),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               "Date: ${bill['date'].day}/${bill['date'].month}/${bill['date'].year}",
-                              style: GoogleFonts.poppins(color: Colors.brown),
+                              style: GoogleFonts.poppins(
+                                  color: Colors.brown),
                             ),
                             const SizedBox(height: 8),
                             if (bill['images'] != null &&
@@ -421,10 +430,12 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                                       .map<Widget>(
                                         (img) => Padding(
                                           padding:
-                                              const EdgeInsets.only(right: 8),
+                                              const EdgeInsets.only(
+                                                  right: 8),
                                           child: ClipRRect(
                                             borderRadius:
-                                                BorderRadius.circular(10),
+                                                BorderRadius.circular(
+                                                    10),
                                             child: Image.file(
                                               File(img.path),
                                               width: 80,
@@ -448,9 +459,7 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
     );
   }
 
-  // ======================================================================
-  // ACTIVITIES TAB AS DIRECT FORM
-  // ======================================================================
+  // ===================== ACTIVITIES TAB =====================
   Future<void> _submitActivityForm() async {
     final godName = _godNameController.text.trim();
     if (godName.isEmpty) return;
@@ -480,181 +489,196 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
   }
 
   Widget _activitiesTab() {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Work Details',
-              style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF6A1F1A),
-              ),
+  return SingleChildScrollView(
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Work Details',
+            style: GoogleFonts.poppins(
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFFFFF2D5),
             ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _godNameController,
-              decoration: InputDecoration(
-                labelText: 'Name of God',
-                hintText: 'e.g. Shiva, Perumal, Amman',
-                labelStyle: GoogleFonts.poppins(color: Colors.brown),
-                filled: true,
-                fillColor: const Color(0xFFFFF2D5),
-                focusedBorder: OutlineInputBorder(
-                    borderSide:
-                        const BorderSide(color: Color(0xFF8E3D2C), width: 2),
-                    borderRadius: BorderRadius.circular(12)),
-                enabledBorder: OutlineInputBorder(
-                    borderSide:
-                        const BorderSide(color: Color(0xFFB6862C), width: 1),
-                    borderRadius: BorderRadius.circular(12)),
-              ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _godNameController,
+            decoration: InputDecoration(
+              labelText: 'Name of God',
+              hintText: 'e.g. Shiva, Perumal, Amman',
+              labelStyle: GoogleFonts.poppins(color: Colors.brown),
+              filled: true,
+              fillColor: const Color(0xFFFFF2D5),
+              focusedBorder: OutlineInputBorder(
+                  borderSide:
+                      const BorderSide(color: Color(0xFF8E3D2C), width: 2),
+                  borderRadius: BorderRadius.circular(12)),
+              enabledBorder: OutlineInputBorder(
+                  borderSide:
+                      const BorderSide(color: Color(0xFFB6862C), width: 1),
+                  borderRadius: BorderRadius.circular(12)),
             ),
-            const SizedBox(height: 16),
-            Text(
-              'Part of work',
-              style: GoogleFonts.poppins(color: Colors.brown, fontSize: 13),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Part of work',
+            style: GoogleFonts.poppins(
+              color: Colors.white, // CHANGED
+              fontSize: 13,
             ),
-            const SizedBox(height: 4),
-            Column(
-              children: [
-                RadioListTile<String>(
-                  value: 'lingam',
-                  groupValue: _workPart,
-                  activeColor: const Color(0xFF8E3D2C),
-                  title: const Text('Lingam'),
-                  onChanged: (v) {
-                    if (v == null) return;
-                    setState(() => _workPart = v);
-                  },
+          ),
+          const SizedBox(height: 4),
+          Column(
+            children: [
+              RadioListTile<String>(
+                value: 'lingam',
+                groupValue: _workPart,
+                activeColor: const Color(0xFFFFF2D5),
+                title: const Text(
+                  'Lingam',
+                  style: TextStyle(color: Colors.white), // CHANGED
                 ),
-                RadioListTile<String>(
-                  value: 'avudai',
-                  groupValue: _workPart,
-                  activeColor: const Color(0xFF8E3D2C),
-                  title: const Text('Avudai'),
-                  onChanged: (v) {
-                    if (v == null) return;
-                    setState(() => _workPart = v);
-                  },
-                ),
-                RadioListTile<String>(
-                  value: 'nandhi',
-                  groupValue: _workPart,
-                  activeColor: const Color(0xFF8E3D2C),
-                  title: const Text('Nandhi'),
-                  onChanged: (v) {
-                    if (v == null) return;
-                    setState(() => _workPart = v);
-                  },
-                ),
-                RadioListTile<String>(
-                  value: 'shed',
-                  groupValue: _workPart,
-                  activeColor: const Color(0xFF8E3D2C),
-                  title: const Text('Shed'),
-                  onChanged: (v) {
-                    if (v == null) return;
-                    setState(() => _workPart = v);
-                  },
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _peopleController,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: 'Number of people visited',
-                labelStyle: GoogleFonts.poppins(color: Colors.brown),
-                filled: true,
-                fillColor: const Color(0xFFFFF2D5),
-                focusedBorder: OutlineInputBorder(
-                    borderSide:
-                        const BorderSide(color: Color(0xFF8E3D2C), width: 2),
-                    borderRadius: BorderRadius.circular(12)),
-                enabledBorder: OutlineInputBorder(
-                    borderSide:
-                        const BorderSide(color: Color(0xFFB6862C), width: 1),
-                    borderRadius: BorderRadius.circular(12)),
+                onChanged: (v) {
+                  if (v == null) return;
+                  setState(() => _workPart = v);
+                },
               ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _donationController,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: 'Amount donated',
-                labelStyle: GoogleFonts.poppins(color: Colors.brown),
-                filled: true,
-                fillColor: const Color(0xFFFFF2D5),
-                focusedBorder: OutlineInputBorder(
-                    borderSide:
-                        const BorderSide(color: Color(0xFF8E3D2C), width: 2),
-                    borderRadius: BorderRadius.circular(12)),
-                enabledBorder: OutlineInputBorder(
-                    borderSide:
-                        const BorderSide(color: Color(0xFFB6862C), width: 1),
-                    borderRadius: BorderRadius.circular(12)),
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _billingController,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: 'Billing: current amount received',
-                labelStyle: GoogleFonts.poppins(color: Colors.brown),
-                filled: true,
-                fillColor: const Color(0xFFFFF2D5),
-                focusedBorder: OutlineInputBorder(
-                    borderSide:
-                        const BorderSide(color: Color(0xFF8E3D2C), width: 2),
-                    borderRadius: BorderRadius.circular(12)),
-                enabledBorder: OutlineInputBorder(
-                    borderSide:
-                        const BorderSide(color: Color(0xFFB6862C), width: 1),
-                    borderRadius: BorderRadius.circular(12)),
-              ),
-            ),
-            const SizedBox(height: 20),
-            SizedBox(
-              width: double.infinity,
-              height: 52,
-              child: ElevatedButton(
-                onPressed: _loadingAdd ? null : _submitActivityForm,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF8E3D2C),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
+              RadioListTile<String>(
+                value: 'avudai',
+                groupValue: _workPart,
+                activeColor: const Color(0xFFFFF2D5),
+                title: const Text(
+                  'Avudai',
+                  style: TextStyle(color: Colors.white), // CHANGED
                 ),
-                child: _loadingAdd
-                    ? const CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                      )
-                    : Text(
-                        'Save Work',
-                        style: GoogleFonts.poppins(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
+                onChanged: (v) {
+                  if (v == null) return;
+                  setState(() => _workPart = v);
+                },
+              ),
+              RadioListTile<String>(
+                value: 'nandhi',
+                groupValue: _workPart,
+                activeColor: const Color(0xFFFFF2D5),
+                title: const Text(
+                  'Nandhi',
+                  style: TextStyle(color: Colors.white), // CHANGED
+                ),
+                onChanged: (v) {
+                  if (v == null) return;
+                  setState(() => _workPart = v);
+                },
+              ),
+              RadioListTile<String>(
+                value: 'shed',
+                groupValue: _workPart,
+                activeColor: const Color(0xFFFFF2D5),
+                title: const Text(
+                  'Shed',
+                  style: TextStyle(color: Colors.white), // CHANGED
+                ),
+                onChanged: (v) {
+                  if (v == null) return;
+                  setState(() => _workPart = v);
+                },
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _peopleController,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              labelText: 'Number of people visited',
+              labelStyle: GoogleFonts.poppins(color: Colors.brown),
+              filled: true,
+              fillColor: const Color(0xFFFFF2D5),
+              focusedBorder: OutlineInputBorder(
+                  borderSide:
+                      const BorderSide(color: Color(0xFF8E3D2C), width: 2),
+                  borderRadius: BorderRadius.circular(12)),
+              enabledBorder: OutlineInputBorder(
+                  borderSide:
+                      const BorderSide(color: Color(0xFFB6862C), width: 1),
+                  borderRadius: BorderRadius.circular(12)),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _donationController,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              labelText: 'Amount donated',
+              labelStyle: GoogleFonts.poppins(color: Colors.brown),
+              filled: true,
+              fillColor: const Color(0xFFFFF2D5),
+              focusedBorder: OutlineInputBorder(
+                  borderSide:
+                      const BorderSide(color: Color(0xFF8E3D2C), width: 2),
+                  borderRadius: BorderRadius.circular(12)),
+              enabledBorder: OutlineInputBorder(
+                  borderSide:
+                      const BorderSide(color: Color(0xFFB6862C), width: 1),
+                  borderRadius: BorderRadius.circular(12)),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _billingController,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              labelText: 'Billing: current amount received',
+              labelStyle: GoogleFonts.poppins(color: Colors.brown),
+              filled: true,
+              fillColor: const Color(0xFFFFF2D5),
+              focusedBorder: OutlineInputBorder(
+                  borderSide:
+                      const BorderSide(color: Color(0xFF8E3D2C), width: 2),
+                  borderRadius: BorderRadius.circular(12)),
+              enabledBorder: OutlineInputBorder(
+                  borderSide:
+                      const BorderSide(color: Color(0xFFB6862C), width: 1),
+                  borderRadius: BorderRadius.circular(12)),
+            ),
+          ),
+          const SizedBox(height: 20),
+          SizedBox(
+            width: double.infinity,
+            height: 52,
+            child: ElevatedButton(
+              onPressed: _loadingAdd ? null : _submitActivityForm,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF8E3D2C),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              child: _loadingAdd
+                  ? const CircularProgressIndicator(
+                      valueColor:
+                          AlwaysStoppedAnimation<Color>(Colors.white),
+                    )
+                  : Text(
+                      'Save Work',
+                      style: GoogleFonts.poppins(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
                       ),
-              ),
+                    ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-    );
-  }
+    ),
+  );
+}
 
-  // ======================================================================
-  // SEGMENTED BUTTON (NOT USED, LEFT AS DUMMY)
-  // ======================================================================
+
+  // ===================== DUMMY SEGMENTED BUTTON =====================
   Widget _segmentedButton(String label, String value) {
     final bool active = false;
     return Expanded(
@@ -673,6 +697,7 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
     );
   }
 
+  // ===================== TRANSACTIONS TAB =====================
   Widget _transactionsTab() {
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: _firestore
@@ -702,7 +727,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
             return Card(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
-                side: const BorderSide(color: Color(0xFFB6862C), width: 1),
+                side: const BorderSide(
+                    color: Color(0xFFB6862C), width: 1),
               ),
               child: ListTile(
                 title: Text(
@@ -723,6 +749,7 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
     );
   }
 
+  // ===================== FEEDBACK TAB =====================
   Widget _feedbackTab() {
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: _firestore
@@ -753,7 +780,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
               elevation: 1,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
-                side: const BorderSide(color: Color(0xFFB6862C), width: 1),
+                side: const BorderSide(
+                    color: Color(0xFFB6862C), width: 1),
               ),
               margin: const EdgeInsets.symmetric(vertical: 8),
               child: ListTile(
@@ -781,9 +809,9 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
       delegate: _TabBarDelegate(
         TabBar(
           controller: _tabController,
-          labelColor: const Color(0xFF8E3D2C),
-          unselectedLabelColor: Colors.grey,
-          indicatorColor: const Color(0xFF8E3D2C),
+          labelColor: Colors.white,              // selected tab text white
+          unselectedLabelColor: Colors.white70,  // unselected tab light white
+          indicatorColor: const Color(0xFFD4AF37),
           tabs: [
             Tab(child: Text('Activities', style: GoogleFonts.poppins())),
             Tab(child: Text('Transactions', style: GoogleFonts.poppins())),
@@ -807,10 +835,14 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
             SliverToBoxAdapter(
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+                padding:
+                    const EdgeInsets.fromLTRB(16, 16, 16, 20),
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [Color(0xFF6A1F1A), Color(0xFFB6862C)],
+                    colors: [
+                      Color(0xFF4A0404),
+                      Color(0xFF7A1E1E),
+                    ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -818,13 +850,15 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                 child: Row(
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.arrow_back, color: Colors.white),
+                      icon: const Icon(Icons.arrow_back,
+                          color: Colors.white),
                       onPressed: () => Navigator.pop(context),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment:
+                            CrossAxisAlignment.start,
                         children: [
                           Text(
                             'Project Overview',
@@ -837,7 +871,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                           Text(
                             projectName,
                             style: GoogleFonts.poppins(
-                                color: Colors.white70, fontSize: 16),
+                                color: Colors.white70,
+                                fontSize: 16),
                           ),
                         ],
                       ),
@@ -854,8 +889,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                   LayoutBuilder(
                     builder: (context, constraints) {
                       return ConstrainedBox(
-                        constraints:
-                            BoxConstraints(minHeight: constraints.maxHeight),
+                        constraints: BoxConstraints(
+                            minHeight: constraints.maxHeight),
                         child: _activitiesTab(),
                       );
                     },
@@ -863,8 +898,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                   LayoutBuilder(
                     builder: (context, constraints) {
                       return ConstrainedBox(
-                        constraints:
-                            BoxConstraints(minHeight: constraints.maxHeight),
+                        constraints: BoxConstraints(
+                            minHeight: constraints.maxHeight),
                         child: Column(
                           children: [
                             Expanded(child: _transactionsTab()),
@@ -876,8 +911,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                   LayoutBuilder(
                     builder: (context, constraints) {
                       return ConstrainedBox(
-                        constraints:
-                            BoxConstraints(minHeight: constraints.maxHeight),
+                        constraints: BoxConstraints(
+                            minHeight: constraints.maxHeight),
                         child: Column(
                           children: [
                             Expanded(child: _billsTab()),
@@ -889,8 +924,8 @@ class _ProjectOverviewScreenState extends State<ProjectOverviewScreen>
                   LayoutBuilder(
                     builder: (context, constraints) {
                       return ConstrainedBox(
-                        constraints:
-                            BoxConstraints(minHeight: constraints.maxHeight),
+                        constraints: BoxConstraints(
+                            minHeight: constraints.maxHeight),
                         child: Column(
                           children: [
                             Expanded(child: _feedbackTab()),
@@ -923,9 +958,19 @@ class _TabBarDelegate extends SliverPersistentHeaderDelegate {
   Widget build(
       BuildContext context, double shrinkOffset, bool overlapsContent) {
     return Container(
-      color: Colors.white,
+      // Match header gradient so white labels sit on red background
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Color(0xFF4A0404),
+            Color(0xFF7A1E1E),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+      ),
       child: Material(
-        color: Colors.white,
+        color: Colors.transparent,
         child: _tabBar,
       ),
     );

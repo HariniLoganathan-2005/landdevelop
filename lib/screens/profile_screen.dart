@@ -194,8 +194,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         width: double.infinity,
         height: double.infinity,
         decoration: const BoxDecoration(
+          // CHANGED: red-only gradient
           gradient: LinearGradient(
-            colors: [Color(0xFF4A0404), Color(0xFF8B0000), Color(0xFFD4AF37)],
+            colors: [
+              Color(0xFF4A0404),
+              Color(0xFF7A1E1E),
+            ],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -218,12 +222,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             children: [
                               CircleAvatar(
                                 radius: 60,
-                                backgroundColor: Colors.white.withOpacity(0.15),
+                                backgroundColor:
+                                    Colors.white.withOpacity(0.15),
                                 backgroundImage:
                                     (_photoUrl != null && _photoUrl!.isNotEmpty)
                                         ? NetworkImage(_photoUrl!)
                                         : null,
-                                child: (_photoUrl == null || _photoUrl!.isEmpty)
+                                child: (_photoUrl == null ||
+                                        _photoUrl!.isEmpty)
                                     ? const Icon(Icons.person,
                                         size: 60, color: Color(0xFFD4AF37))
                                     : null,
@@ -259,7 +265,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         _buildTextField(_addressController,
                             'Residential Address', Icons.home),
                         const SizedBox(height: 16),
-                        _buildTextField(_stateController, 'State', Icons.map),
+                        _buildTextField(
+                            _stateController, 'State', Icons.map),
                         const SizedBox(height: 16),
                         _buildTextField(
                             _countryController, 'Country', Icons.public),

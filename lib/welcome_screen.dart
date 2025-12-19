@@ -151,10 +151,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       key: _scaffoldKey,
       body: Container(
         decoration: const BoxDecoration(
+          // UPDATED: same red background as other screens
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF4A0404), Color(0xFFD4AF37), Color(0xFFF5DEB3)],
+            colors: [
+              Color(0xFF4A0404),
+              Color(0xFF7A1E1E),
+            ],
           ),
         ),
         child: SafeArea(
@@ -249,14 +253,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Aranpani',
+                Text('ShivPunrva',
                     style: GoogleFonts.cinzelDecorative(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                         color: const Color(0xFFD4AF37))),
                 Text('Welcome',
-                    style: GoogleFonts.poppins(
-                        color: Colors.white70, fontSize: 12)),
+                    style:
+                        GoogleFonts.poppins(color: Colors.white70, fontSize: 12)),
               ],
             ),
           ]),
@@ -282,8 +286,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
     return Container(
       decoration: const BoxDecoration(
+        // UPDATED: red gradient for bottom bar background
         gradient: LinearGradient(
-          colors: [Color(0xFF4A0404), Color(0xFFD4AF37)],
+          colors: [
+            Color(0xFF4A0404),
+            Color(0xFF7A1E1E),
+          ],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -331,8 +339,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             padding: const EdgeInsets.all(14),
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              gradient: LinearGradient(
-                  colors: [Color(0xFFD4AF37), Color(0xFFB8860B)]),
+              gradient:
+                  LinearGradient(colors: [Color(0xFFD4AF37), Color(0xFFB8860B)]),
             ),
             child: const Icon(Icons.person, color: Colors.white, size: 28),
           ),
@@ -341,8 +349,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Welcome back,',
-                  style:
-                      GoogleFonts.poppins(fontSize: 14, color: Colors.white70)),
+                  style: GoogleFonts.poppins(
+                      fontSize: 14, color: Colors.white70)),
               Text(_userData?['name'] ?? 'User',
                   style: GoogleFonts.poppins(
                       fontSize: 18,
@@ -494,8 +502,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     return Drawer(
       child: Container(
         decoration: const BoxDecoration(
+          // UPDATED: red gradient in drawer too
           gradient: LinearGradient(
-              colors: [Color(0xFF4A0404), Color(0xFFD4AF37)],
+              colors: [
+                Color(0xFF4A0404),
+                Color(0xFF7A1E1E),
+              ],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter),
         ),

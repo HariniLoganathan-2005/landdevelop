@@ -161,22 +161,17 @@ class _SignupScreenState extends State<SignupScreen> {
           children: List.generate(6, (i) => _otpBox(_otpControllers[i], i)),
         ),
         const SizedBox(height: 12),
-
-        // TIMER + RESEND
         if (!_resendAvailable)
           Text("Resend OTP in $_secondsLeft sec",
               style: const TextStyle(color: Colors.white70)),
         const SizedBox(height: 6),
-
         if (_resendAvailable)
           TextButton(
               onPressed: _sendOTP,
               child: const Text("Resend OTP",
                   style: TextStyle(
                       color: Colors.amber, fontWeight: FontWeight.bold))),
-
         const SizedBox(height: 10),
-
         ElevatedButton(
           onPressed: _verifyOtp,
           style: ElevatedButton.styleFrom(
@@ -285,174 +280,247 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        // same red background as LoginScreen
         decoration: const BoxDecoration(
-            gradient: LinearGradient(colors: [
-          Color(0xFF4A0404),
-          Color(0xFF7A1E1E),
-          Color(0xFFF5DEB3)
-        ], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
+          gradient: LinearGradient(
+            colors: [
+              Color(0xFF4A0404),
+              Color(0xFF7A1E1E),
+            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
         child: SafeArea(
-            child: SingleChildScrollView(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                child: Column(children: [
-                  const SizedBox(height: 20),
-                  // LOGO
-                  Container(
-                    width: 110,
-                    height: 110,
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: const LinearGradient(
-                            colors: [Color(0xFFD4AF37), Color(0xFFB8860B)])),
-                    child: const Center(
-                        child: Icon(Icons.temple_hindu_rounded,
-                            size: 60, color: Colors.white)),
-                  ),
-                  const SizedBox(height: 20),
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: IntrinsicHeight(
+                    child: Column(
+                      children: [
+                        // 🔱 Logo with Shiva image (same as LoginScreen)
+                        Container(
+                          width: 120,
+                          height: 120,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFFD4AF37), Color(0xFFB8860B)],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.25),
+                                blurRadius: 25,
+                                offset: const Offset(0, 8),
+                              ),
+                            ],
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(6),
+                            child: ClipOval(
+                              child: Image.asset(
+                                'assets/images/shiva.png',
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+                        ),
 
-                  Text("Aranpani",
-                      style: GoogleFonts.cinzelDecorative(
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFFD4AF37))),
-                  const SizedBox(height: 30),
+                        const SizedBox(height: 24),
 
-                  Container(
-                      padding: const EdgeInsets.all(24),
-                      decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.15),
-                          borderRadius: BorderRadius.circular(20)),
-                      child: Form(
-                          key: _formKey,
-                          child: Column(children: [
-                            _input(_name, "Full Name", Icons.person_outline),
-                            const SizedBox(height: 16),
-                            _input(
-                                _username, "Username", Icons.alternate_email),
-                            const SizedBox(height: 16),
-                            if (!_otpVerified)
-                              Row(
-                                children: [
-                                  Expanded(
-                                      child: TextFormField(
-                                    controller: _phone,
-                                    keyboardType: TextInputType.phone,
-                                    style: const TextStyle(color: Colors.white),
-                                    maxLength: 10,
-                                    decoration: InputDecoration(
-                                        counterText: "",
-                                        labelText: "Phone Number",
-                                        labelStyle: const TextStyle(
+                        // Title
+                        Text(
+                          'ShivPunarva',
+                          style: GoogleFonts.cinzelDecorative(
+                            fontSize: 32,
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFFD4AF37),
+                            letterSpacing: 1.5,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          'Renovating Shiva Idols',
+                          style: GoogleFonts.poppins(
+                            fontSize: 15,
+                            fontStyle: FontStyle.italic,
+                            color: Colors.white.withOpacity(0.8),
+                          ),
+                        ),
+                        const SizedBox(height: 36),
+
+                        // 🌟 Signup Card
+                        Container(
+                          padding: const EdgeInsets.all(24),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.15),
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(
+                              color: Colors.white.withOpacity(0.2),
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.3),
+                                blurRadius: 20,
+                                offset: const Offset(0, 10),
+                              ),
+                            ],
+                          ),
+                          child: Form(
+                            key: _formKey,
+                            child: Column(
+                              children: [
+                                _input(_name, "Full Name", Icons.person_outline),
+                                const SizedBox(height: 16),
+                                _input(_username, "Username",
+                                    Icons.alternate_email),
+                                const SizedBox(height: 16),
+                                if (!_otpVerified)
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                          child: TextFormField(
+                                        controller: _phone,
+                                        keyboardType: TextInputType.phone,
+                                        style: const TextStyle(
                                             color: Colors.white),
-                                        prefixIcon: const Icon(
-                                            Icons.phone_outlined,
-                                            color: Colors.amber),
-                                        filled: true,
-                                        fillColor:
-                                            Colors.white.withOpacity(0.05)),
-                                    onChanged: (v) {
-                                      setState(() {});
-                                    },
-                                    validator: (v) => v!.length != 10
-                                        ? "Enter valid number"
-                                        : null,
-                                  )),
-                                  const SizedBox(width: 10),
-
-                                  // SEND OTP BUTTON
-                                  if (_phone.text.length == 10 && !_otpVisible)
-                                    Container(
-                                      height: 50,
-                                      decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                          gradient: LinearGradient(colors: [
-                                            Colors.amber.shade600,
-                                            Colors.deepOrange.shade700
-                                          ])),
-                                      child: ElevatedButton(
-                                        onPressed: _sendOTP,
-                                        style: ElevatedButton.styleFrom(
-                                            backgroundColor: Colors.transparent,
-                                            shadowColor: Colors.transparent),
-                                        child: const Text("Send OTP",
-                                            style:
-                                                TextStyle(color: Colors.white)),
-                                      ),
-                                    )
-                                ],
-                              ),
-                            if (_otpVisible && !_otpVerified) _otpUI(),
-                            if (_otpVerified)
-                              Container(
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                    color: Colors.green.withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(12)),
-                                child: Text(
-                                  "Phone Number ${_phone.text} ✔ Verified",
-                                  style: const TextStyle(
-                                      color: Colors.green, fontSize: 16),
-                                ),
-                              ),
-                            const SizedBox(height: 16),
-                            _input(_email, "Email", Icons.email_outlined,
-                                keyboardType: TextInputType.emailAddress),
-                            const SizedBox(height: 16),
-                            _input(
-                                _aadhar, "Aadhar Number", Icons.badge_outlined,
-                                keyboardType: TextInputType.number),
-                            const SizedBox(height: 16),
-                            _input(_address, "Address", Icons.home_outlined),
-                            const SizedBox(height: 16),
-                            _input(
-                                _state, "State", Icons.location_city_outlined),
-                            const SizedBox(height: 16),
-                            _input(_country, "Country", Icons.public_outlined),
-                            const SizedBox(height: 16),
-                            _passwordField(_password, "Password"),
-                            const SizedBox(height: 16),
-                            _passwordField(_confirm, "Confirm Password"),
-                            const SizedBox(height: 24),
-                            Row(children: [
-                              Checkbox(
-                                  value: _agree,
-                                  onChanged: (v) =>
-                                      setState(() => _agree = v ?? false)),
-                              Expanded(
-                                  child: Text("I agree to Terms & Conditions",
-                                      style: GoogleFonts.poppins(
-                                          color: Colors.white, fontSize: 14)))
-                            ]),
-                            const SizedBox(height: 16),
-                            _isLoading
-                                ? const CircularProgressIndicator(
-                                    color: Colors.white)
-                                : SizedBox(
-                                    width: double.infinity,
-                                    height: 55,
-                                    child: ElevatedButton(
-                                        onPressed: _signup,
-                                        style: ElevatedButton.styleFrom(
-                                            backgroundColor: Colors.transparent,
-                                            padding: EdgeInsets.zero),
-                                        child: Ink(
-                                            decoration: BoxDecoration(
-                                                gradient: LinearGradient(
-                                                    colors: [
-                                                      Colors.amber.shade600,
-                                                      Colors.deepOrange.shade700
-                                                    ]),
-                                                borderRadius:
-                                                    BorderRadius.circular(14)),
-                                            child: const Center(
-                                                child: Text("Create Account",
-                                                    style: TextStyle(
-                                                        color: Colors.white,
-                                                        fontSize: 18))))))
-                          ])))
-                ]))),
+                                        maxLength: 10,
+                                        decoration: InputDecoration(
+                                            counterText: "",
+                                            labelText: "Phone Number",
+                                            labelStyle: const TextStyle(
+                                                color: Colors.white),
+                                            prefixIcon: const Icon(
+                                                Icons.phone_outlined,
+                                                color: Colors.amber),
+                                            filled: true,
+                                            fillColor: Colors.white
+                                                .withOpacity(0.05)),
+                                        onChanged: (v) {
+                                          setState(() {});
+                                        },
+                                        validator: (v) => v!.length != 10
+                                            ? "Enter valid number"
+                                            : null,
+                                      )),
+                                      const SizedBox(width: 10),
+                                      if (_phone.text.length == 10 &&
+                                          !_otpVisible)
+                                        Container(
+                                          height: 50,
+                                          decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              gradient: LinearGradient(colors: [
+                                                Colors.amber.shade600,
+                                                Colors.deepOrange.shade700
+                                              ])),
+                                          child: ElevatedButton(
+                                            onPressed: _sendOTP,
+                                            style: ElevatedButton.styleFrom(
+                                                backgroundColor:
+                                                    Colors.transparent,
+                                                shadowColor:
+                                                    Colors.transparent),
+                                            child: const Text("Send OTP",
+                                                style: TextStyle(
+                                                    color: Colors.white)),
+                                          ),
+                                        )
+                                    ],
+                                  ),
+                                if (_otpVisible && !_otpVerified) _otpUI(),
+                                if (_otpVerified)
+                                  Container(
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: BoxDecoration(
+                                        color: Colors.green.withOpacity(0.2),
+                                        borderRadius:
+                                            BorderRadius.circular(12)),
+                                    child: Text(
+                                      "Phone Number ${_phone.text} ✔ Verified",
+                                      style: const TextStyle(
+                                          color: Colors.green, fontSize: 16),
+                                    ),
+                                  ),
+                                const SizedBox(height: 16),
+                                _input(_email, "Email", Icons.email_outlined,
+                                    keyboardType: TextInputType.emailAddress),
+                                const SizedBox(height: 16),
+                                _input(_aadhar, "Aadhar Number",
+                                    Icons.badge_outlined,
+                                    keyboardType: TextInputType.number),
+                                const SizedBox(height: 16),
+                                _input(_address, "Address", Icons.home_outlined),
+                                const SizedBox(height: 16),
+                                _input(_state, "State",
+                                    Icons.location_city_outlined),
+                                const SizedBox(height: 16),
+                                _input(_country, "Country",
+                                    Icons.public_outlined),
+                                const SizedBox(height: 16),
+                                _passwordField(_password, "Password"),
+                                const SizedBox(height: 16),
+                                _passwordField(_confirm, "Confirm Password"),
+                                const SizedBox(height: 24),
+                                Row(children: [
+                                  Checkbox(
+                                      value: _agree,
+                                      onChanged: (v) =>
+                                          setState(() => _agree = v ?? false)),
+                                  Expanded(
+                                      child: Text("I agree to Terms & Conditions",
+                                          style: GoogleFonts.poppins(
+                                              color: Colors.white,
+                                              fontSize: 14)))
+                                ]),
+                                const SizedBox(height: 16),
+                                _isLoading
+                                    ? const CircularProgressIndicator(
+                                        color: Colors.white)
+                                    : SizedBox(
+                                        width: double.infinity,
+                                        height: 55,
+                                        child: ElevatedButton(
+                                            onPressed: _signup,
+                                            style: ElevatedButton.styleFrom(
+                                                backgroundColor:
+                                                    Colors.transparent,
+                                                padding: EdgeInsets.zero),
+                                            child: Ink(
+                                                decoration: BoxDecoration(
+                                                    gradient: LinearGradient(
+                                                        colors: [
+                                                          Colors.amber.shade600,
+                                                          Colors.deepOrange
+                                                              .shade700
+                                                        ]),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            14)),
+                                                child: const Center(
+                                                    child: Text("Create Account",
+                                                        style: TextStyle(
+                                                            color: Colors.white,
+                                                            fontSize: 18)))))),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
       ),
     );
   }
